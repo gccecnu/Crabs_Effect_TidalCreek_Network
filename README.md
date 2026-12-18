@@ -1,6 +1,6 @@
 For Telemac integration (optional):
-      Install Telemac (supported versions: 9.1.1)
-      Install pputils
+      Install Telemac (supported versions: 9.1.1);
+      Install pputils.
 
 1. 蟹类影响植被高度；
 该路径下文件“user_t2d/dragfo.f”line 50-51
