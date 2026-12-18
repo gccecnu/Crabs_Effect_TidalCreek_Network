@@ -22,12 +22,28 @@ K = K0 - DK
         r_exp = (R * fct.step_tanh(th, TH50[2], TH95[2])
                    * fct.step_tanh(jb, JB50[2], JB95[2]))
 修改成
-fct.step_tanh(TD, TD50[0], TD95[0])
-fct.step_tanh(TD, TD50[1], TD95[1])
-fct.step_tanh(TD, TD50[2], TD95[2])
+        p_est = (P * fct.step_tanh(th, TH50[0], TH95[0])
+                   * fct.step_tanh(jb, JB50[0], JB95[0])
+                   * fct.step_tanh(td, TD50[0], TD95[0]))
+        p_die = Q * (1 - (1 - fct.step_tanh(th, TH50[1], TH95[1]))
+                       * (1 - fct.step_tanh(jb, JB50[1], JB95[1]))
+                       * (1 - fct.step_tanh(td, TD50[1], TD95[1])))
+        r_exp = (R * fct.step_tanh(th, TH50[2], TH95[2])
+                   * fct.step_tanh(jb, JB50[2], JB95[2])
+                   * fct.step_tanh(td, TD50[2], TD95[2]))
+
 待修改项：
-td,矩阵TD50[]和TD95[]
+td,矩阵TD为
+TD50 = [.2, .3, .35]
+TD95 = [.15, .35, .3]
 td表示蟹类活动的时间比例，目前和水位胁迫对齐，使用th代替td
 
 4. 蟹类影响底泥启动；
 （待定）
+
+运行结果说明：
+文件“outfit”为原模型run.py运行后结果；
+文件“outfit1”为修改后模型run1.py运行结果。
+目前结果虽然没有完全呈现出我们所期待的所有过程，但是潮沟形态上的差异已经初步显现：
+1. 在运行100年之后原模型植被远高于添加蟹类控制模型的植被面积；
+2. 添加蟹类控制模型的潮沟形态存在更多分叉，地貌形态变化较原模型略高。
