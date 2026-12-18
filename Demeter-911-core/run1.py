@@ -204,13 +204,15 @@ def run(nproc, tide_only, terminal, log):
                                   tel.tri, ca.x, ca.y, nproc=nproc)
         jb = tel2ca.interpolation(tel.x, tel.y, tel.jb[-1] / (TAUC * N * PERIOD),
                                   tel.tri, ca.x, ca.y, nproc=nproc)
-        td = 1 - th
+        td = th
 
         # Establishment, die-back and lateral expansion.
         p_est = (P * fct.step_tanh(th, TH50[0], TH95[0])
-                   * fct.step_tanh(jb, JB50[0], JB95[0]))
+                   * fct.step_tanh(jb, JB50[0], JB95[0])
+                   * fct.step_tanh(td, TD50[0], TD95[0]))
         p_die = Q * (1 - (1 - fct.step_tanh(th, TH50[1], TH95[1]))
-                       * (1 - fct.step_tanh(jb, JB50[1], JB95[1])))
+                       * (1 - fct.step_tanh(jb, JB50[1], JB95[1]))
+                       * (1 - fct.step_tanh(td, TD50[1], TD95[1])))
         r_exp = (R * fct.step_tanh(th, TH50[2], TH95[2])
                    * fct.step_tanh(jb, JB50[2], JB95[2])
                    * fct.step_tanh(td, TD50[2], TD95[2]))
