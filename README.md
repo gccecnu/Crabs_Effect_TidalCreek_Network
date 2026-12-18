@@ -1,5 +1,5 @@
 For Telemac integration (optional):
-Install Telemac (supported versions: v8p2r0, v8p2r1, 9.1.1)
+Install Telemac (supported versions: 9.1.1)
 Install pputils
 
 1. 蟹类影响植被高度；
