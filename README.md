@@ -1,6 +1,6 @@
 For Telemac integration (optional):
-Install Telemac (supported versions: 9.1.1)
-Install pputils
+      Install Telemac (supported versions: 9.1.1)
+      Install pputils
 
 1. 蟹类影响植被高度；
 该路径下文件“user_t2d/dragfo.f”line 50-51
@@ -8,9 +8,9 @@ Install pputils
 !     STEM HEIGHT
       K = 5.9D-1
 现在修改成如下
-K0 = 5.9D-1
-DK = 0.10D
-K = K0 - DK
+      K0 = 5.9D-1
+      DK = 0.10D
+      K = K0 - DK
 
 2. 蟹类影响植被定植、扩张、死亡；
 确定蟹类响应函数
@@ -33,9 +33,8 @@ K = K0 - DK
                    * fct.step_tanh(td, TD50[2], TD95[2]))
 td表示蟹类活动的时间比例,目前暂定td = th,生态含义为蟹类随着淹水活动增强对植被的胁迫，该解释已有相关研究理论支撑。
 矩阵TD暂定为
-TD50 = [.2, .3, .35]
-TD95 = [.15, .35, .3]
-
+      TD50 = [.2, .3, .35]
+      TD95 = [.15, .35, .3]
 
 4. 蟹类影响底泥启动；
 （待定）
